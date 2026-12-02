@@ -15,9 +15,7 @@ def advent_key(input_data: list[int]) -> int:
     )
 
     keys = list(sorted_dict.keys())
-
     most_common = keys[0] * keys[1] * keys[2]
-
     least_common = keys[-1] * keys[-2] * keys[-3]
 
     return (most_common, least_common)
