@@ -1,7 +1,7 @@
 import requests
 
 
-def count_key(input_data: list[int]) -> int:
+def advent_key(input_data: list[int]) -> int:
     my_dict = {}
 
     for item in input_data:
@@ -16,18 +16,22 @@ def count_key(input_data: list[int]) -> int:
 
     keys = list(sorted_dict.keys())
 
-    return keys[0] * keys[1] * keys[2]
+    most_common = keys[0] * keys[1] * keys[2]
+
+    least_common = keys[-1] * keys[-2] * keys[-3]
+
+    return (most_common, least_common)
 
 
 url = "https://adventofcode.com/2026/day/1/input"
 
 response = requests.get(
     url,
-    cookies={"session": "YOUR SESSION COOKIE"}
+    cookies={"session": "YOUR_SESSION_COOKIES"}
 )
 
 response.raise_for_status()
 data = response.text
 numbers = [int(line) for line in data.splitlines()]
 
-print(count_key(numbers))
+print(advent_key(numbers))
